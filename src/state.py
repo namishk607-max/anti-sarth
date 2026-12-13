@@ -28,9 +28,12 @@ def init_session_state() -> None:
     if "qa_history" not in st.session_state:
         st.session_state.qa_history = []
 
+    if "recent_documents" not in st.session_state:
+        st.session_state.recent_documents = []
+
 
 def clear_document_state() -> None:
-    """Reset all document-related session state."""
+    """Reset active document state while preserving session history."""
     st.session_state.document_meta = None
     st.session_state.processed_document = None
     st.session_state.document_explanation = None

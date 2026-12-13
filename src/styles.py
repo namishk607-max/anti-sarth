@@ -293,6 +293,65 @@ def inject_custom_css() -> None:
             color: var(--text-primary) !important;
         }
 
+        /* Numbered Checklist (Your Next Steps) */
+        .as-step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.65rem 0.75rem;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid var(--border-subtle);
+            margin-bottom: 0.55rem;
+        }
+
+        .as-step-num {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            border-radius: 7px;
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.45);
+            color: #C7D2FE;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Conversational Chat Bubbles */
+        .as-chat-user {
+            background: rgba(99, 102, 241, 0.14);
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            border-radius: 14px 14px 4px 14px;
+            padding: 0.9rem 1.15rem;
+            margin-bottom: 0.55rem;
+        }
+
+        .as-chat-ai {
+            background: var(--surface-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px 14px 14px 4px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .as-doc-preview {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            line-height: 1.55;
+            color: #94A3B8;
+            background: rgba(6, 9, 19, 0.75);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 0.85rem 1rem;
+            max-height: 220px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+
         /* Responsive adjustments */
         @media (max-width: 768px) {
             .block-container {

@@ -5,9 +5,11 @@ APP_TAGLINE = "Understand official documents. Take the right action."
 HACKATHON_BADGE = "Edvinci AI Hackathon 2026 · PS-03"
 
 NAV_PAGES = [
-    "Overview",
-    "Understand a Document",
-    "Ask Questions",
+    "Home",
+    "Understand Document",
+    "Ask AI",
+    "My Documents",
+    "Settings",
 ]
 
 LANGUAGES = {

@@ -31,7 +31,7 @@ def render_top_nav() -> None:
         unsafe_allow_html=True,
     )
 
-    nav_cols = st.columns([1.15, 1.45, 1.15, 1.35])
+    nav_cols = st.columns([0.85, 1.35, 0.85, 1.15, 0.85, 1.25])
     for idx, page in enumerate(NAV_PAGES):
         with nav_cols[idx]:
             is_active = st.session_state.active_page == page
@@ -44,7 +44,7 @@ def render_top_nav() -> None:
                 set_page(page)
                 st.rerun()
 
-    with nav_cols[3]:
+    with nav_cols[5]:
         render_language_selector(compact=True)
 
     st.markdown("<div style='height: 0.75rem;'></div>", unsafe_allow_html=True)
@@ -194,17 +194,20 @@ def render_explanation_cards(explanation: DocumentExplanation, target_language: 
 
     with col_actions:
         if explanation.action_items:
-            rows = "".join(
-                f"<li style='margin-bottom: 0.5rem; color: var(--text-secondary);'>"
-                f"{html.escape(a.action)}{_page_badge_html(a.page_ref)}</li>"
-                for a in explanation.action_items
+            steps_html = "".join(
+                f"<div class='as-step-item'>"
+                f"<div class='as-step-num'>{idx + 1}</div>"
+                f"<div style='color: var(--text-secondary); font-size: 0.92rem; line-height: 1.5;'>"
+                f"{html.escape(a.action)}{_page_badge_html(a.page_ref)}</div>"
+                f"</div>"
+                for idx, a in enumerate(explanation.action_items)
             )
             st.markdown(
                 f"""
                 <div class="as-card" style="border-color: rgba(99, 102, 241, 0.45); margin-bottom: 0.9rem;">
-                    <div class="as-card-kicker">NEXT STEPS</div>
-                    <div class="as-card-title">Action Items</div>
-                    <ul style="margin: 0.5rem 0 0 1.1rem; padding: 0;">{rows}</ul>
+                    <div class="as-card-kicker">YOUR NEXT STEPS</div>
+                    <div class="as-card-title" style="margin-bottom: 0.7rem;">Action Checklist</div>
+                    {steps_html}
                 </div>
                 """,
                 unsafe_allow_html=True,
